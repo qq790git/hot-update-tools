@@ -1,0 +1,137 @@
+<div class="section">
+    <div class="section-title">基本配置</div>
+    <div class="row">
+        <span class="label">版本号:</span>
+        <ui-input id="version" class="input" value="1.0.0.1" placeholder="例如: 1.0.0.1"></ui-input>
+    </div>
+    <div class="row">
+        <span class="label">环境:</span>
+        <ui-select id="env" class="input" value="development">
+            <option value="development">Development</option>
+            <option value="test">Test</option>
+            <option value="production">Production</option>
+        </ui-select>
+    </div>
+    <div class="row">
+        <span class="label">强制更新:</span>
+        <ui-checkbox id="forceUpdate"></ui-checkbox>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title">多版本配置</div>
+    <div class="row">
+        <span class="label">启用多版本:</span>
+        <ui-checkbox id="multiVersion"></ui-checkbox>
+    </div>
+    <div class="row">
+        <span class="label">最大保留版本数:</span>
+        <ui-input id="maxVersions" class="input" type="number" value="10"></ui-input>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title">路径配置</div>
+    <div class="row">
+        <span class="label">构建输出目录:</span>
+        <ui-input id="buildOutputDir" class="input" placeholder="./build/android"></ui-input>
+    </div>
+    <div class="row">
+        <span class="label">发布目录:</span>
+        <ui-input id="releaseDir" class="input" placeholder="./release"></ui-input>
+    </div>
+    <div class="row">
+        <span class="label">远程资源URL:</span>
+        <ui-input id="remoteUrl" class="input" placeholder="http://..."></ui-input>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-title">发布配置</div>
+    <div class="row">
+        <span class="label">发布方式:</span>
+        <ui-select id="publishMethod" class="input" value="local">
+            <option value="local">本地目录</option>
+            <option value="ftp">FTP</option>
+            <option value="scp">SCP</option>
+            <option value="oss">阿里云OSS</option>
+        </ui-select>
+    </div>
+    
+    <!-- 本地发布配置 -->
+    <div id="localConfig" class="publish-config">
+        <div class="row">
+            <span class="label">目标目录:</span>
+            <ui-input id="localTarget" class="input" placeholder="./publish"></ui-input>
+        </div>
+    </div>
+    
+    <!-- FTP发布配置 -->
+    <div id="ftpConfig" class="publish-config" style="display: none;">
+        <div class="row">
+            <span class="label">FTP服务器:</span>
+            <ui-input id="ftpServer" class="input" placeholder="ftp.example.com"></ui-input>
+        </div>
+        <div class="row">
+            <span class="label">用户名:</span>
+            <ui-input id="ftpUsername" class="input" placeholder="username"></ui-input>
+        </div>
+        <div class="row">
+            <span class="label">密码:</span>
+            <ui-input id="ftpPassword" class="input" type="password" placeholder="password"></ui-input>
+        </div>
+        <div class="row">
+            <span class="label">远程路径:</span>
+            <ui-input id="ftpRemotePath" class="input" placeholder="/"></ui-input>
+        </div>
+    </div>
+    
+    <!-- SCP发布配置 -->
+    <div id="scpConfig" class="publish-config" style="display: none;">
+        <div class="row">
+            <span class="label">服务器地址:</span>
+            <ui-input id="scpServer" class="input" placeholder="server.example.com"></ui-input>
+        </div>
+        <div class="row">
+            <span class="label">用户名:</span>
+            <ui-input id="scpUsername" class="input" placeholder="username"></ui-input>
+        </div>
+        <div class="row">
+            <span class="label">密钥文件:</span>
+            <ui-input id="scpKeyFile" class="input" placeholder="~/.ssh/id_rsa"></ui-input>
+        </div>
+        <div class="row">
+            <span class="label">远程路径:</span>
+            <ui-input id="scpRemotePath" class="input" placeholder="/var/www/game"></ui-input>
+        </div>
+    </div>
+    
+    <!-- OSS发布配置 -->
+    <div id="ossConfig" class="publish-config" style="display: none;">
+        <div class="row">
+            <span class="label">Bucket名称:</span>
+            <ui-input id="ossBucket" class="input" placeholder="my-bucket"></ui-input>
+        </div>
+        <div class="row">
+            <span class="label">区域:</span>
+            <ui-input id="ossRegion" class="input" placeholder="cn-hangzhou"></ui-input>
+        </div>
+        <div class="row">
+            <span class="label">AccessKeyId:</span>
+            <ui-input id="ossAccessKeyId" class="input" placeholder="AccessKeyId"></ui-input>
+        </div>
+        <div class="row">
+            <span class="label">AccessKeySecret:</span>
+            <ui-input id="ossAccessKeySecret" class="input" type="password" placeholder="AccessKeySecret"></ui-input>
+        </div>
+        <div class="row">
+            <span class="label">远程路径:</span>
+            <ui-input id="ossRemotePath" class="input" placeholder="/game/assets"></ui-input>
+        </div>
+    </div>
+</div>
+
+<div class="btn-group">
+    <ui-button id="saveConfigBtn" class="btn">保存配置</ui-button>
+    <ui-button id="buildBtn" class="btn" type="primary">开始构建热更新</ui-button>
+</div>

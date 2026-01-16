@@ -1,0 +1,37 @@
+{
+    "name": "hot-update-tools",
+    "version": "1.0.0",
+    "description": "Cocos Creator 热更新构建工具插件，支持资源清单生成、增量更新打包、多版本管理和多种发布方式",
+    "author": "Hot Update Tools",
+    "license": "MIT",
+    "main": "./main.js",
+    "panels": {
+        "default": {
+            "title": "热更新工具",
+            "type": "dockable",
+            "main": "./panels/default/index.js",
+            "size": {
+                "min-width": 400,
+                "min-height": 500,
+                "width": 600,
+                "height": 600
+            }
+        }
+    },
+    "contributions": {
+        "menu": [
+            {
+                "path": "扩展",
+                "label": "热更新工具",
+                "message": "open-panel"
+            }
+        ],
+        "messages": {
+            "open-panel": {
+                "methods": [
+                    "openPanel"
+                ]
+            }
+        }
+    }
+}
